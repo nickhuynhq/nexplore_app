@@ -2,13 +2,13 @@ import {
   View,
   Text,
   Image,
-  SafeAreaView,
   TouchableOpacity,
   ActivityIndicator,
   FlatList,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import React, { useEffect, useLayoutEffect, useState } from "react";
-import { StackNavigationProp } from "@react-navigation/stack";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
 import { useNavigation } from "@react-navigation/native";
 import {
@@ -23,11 +23,10 @@ import LocationCard from "../components/LocationCard";
 import { MaterialIcons, FontAwesome } from "@expo/vector-icons";
 import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 
-import { GOOGLE_API_KEY } from "@env";
 import { getPlacesData } from "../utils/api";
 import { coordinatesInterface } from "../utils/types/types";
 
-type discoverProps = StackNavigationProp<RootStackParamList, "Discover">;
+type discoverProps = NativeStackNavigationProp<RootStackParamList, "Discover">;
 
 const Discover = () => {
   const navigation = useNavigation<discoverProps>();
@@ -95,7 +94,7 @@ const Discover = () => {
             });
           }}
           query={{
-            key: GOOGLE_API_KEY,
+            key: process.env.EXPO_PUBLIC_GOOGLE_API_KEY,
             language: "en",
           }}
         />

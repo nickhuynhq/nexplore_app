@@ -1,7 +1,6 @@
 import {
   View,
   Text,
-  SafeAreaView,
   ScrollView,
   Image,
   TouchableOpacity,
@@ -9,8 +8,9 @@ import {
   Linking,
   Platform,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import React, { ReactNode, useLayoutEffect } from "react";
-import { StackNavigationProp } from "@react-navigation/stack";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
 import { useNavigation, RouteProp } from "@react-navigation/native";
 import {
@@ -21,7 +21,7 @@ import {
   MaterialCommunityIcons,
 } from "@expo/vector-icons";
 
-type LocationProps = StackNavigationProp<RootStackParamList, "Location">;
+type LocationProps = NativeStackNavigationProp<RootStackParamList, "Location">;
 type LocationRouteProp = RouteProp<RootStackParamList, "Location">;
 
 interface LocationDetailsProps {

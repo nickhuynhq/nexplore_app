@@ -1,5 +1,4 @@
 import axios from "axios";
-import { RAPIDAPI_API_KEY } from "@env";
 import { coordinatesInterface } from "../types/types";
 
 interface getPlacesDataProps {
@@ -24,7 +23,7 @@ export const getPlacesData = async ({coordinates, menuSelection}: getPlacesDataP
           lang: "en_US",
         },
         headers: {
-          "X-RapidAPI-Key": `${RAPIDAPI_API_KEY}`,
+          "X-RapidAPI-Key": `${process.env.EXPO_PUBLIC_RAPIDAPI_API_KEY}`,
           "X-RapidAPI-Host": "travel-advisor.p.rapidapi.com",
         },
       }

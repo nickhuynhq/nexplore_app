@@ -45,10 +45,10 @@ $ cd nexplore_app
 $ npm install
 ```
 
-3. Create your own .env.local file
+3. Create your own .env file
 ```
-GOOGLE_API_KEY= <YOUR_KEY>
-RAPIDAPI_API_KEY= <YOUR_KEY>
+EXPO_PUBLIC_GOOGLE_API_KEY=<YOUR_KEY>
+EXPO_PUBLIC_RAPIDAPI_API_KEY=<YOUR_KEY>
 ```
 
 4. Run the app
