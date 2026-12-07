@@ -1,19 +1,19 @@
 import {
   View,
   Text,
-  SafeAreaView,
   Image,
   TouchableOpacity,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import React, { useLayoutEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Logo } from "../assets/icons";
 import HeroBackground from "../components/HeroBackground";
 import * as Animatable from "react-native-animatable";
-import { StackNavigationProp } from "@react-navigation/stack";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../App";
 
-type homeScreenProp = StackNavigationProp<RootStackParamList, "Home">;
+type homeScreenProp = NativeStackNavigationProp<RootStackParamList, "Home">;
 
 const HomeScreen = () => {
   // returns the navigation prop of the screen it's inside.
